@@ -1,0 +1,53 @@
+.case-skeleton {
+  padding-top: 3.5rem;
+  padding-bottom: 5rem;
+  min-height: calc(100vh - 64px);
+}
+
+.back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ctp-blue);
+  margin-bottom: 2.5rem;
+  transition: transform 0.2s ease;
+}
+
+.back-home-link:hover {
+  transform: translateX(-3px);
+}
+
+.case-route-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ctp-mauve);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.case-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--ctp-text);
+  line-height: 1.1;
+}
+
+.case-subtitle {
+  margin-top: 0.6rem;
+  color: var(--ctp-subtext0);
+  font-size: 1.05rem;
+}
+
+.case-placeholder-note {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--ctp-mantle);
+  border: 1px dashed var(--ctp-surface1);
+  color: var(--ctp-subtext1);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}

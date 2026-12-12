@@ -1,0 +1,106 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(24, 24, 37, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(69, 71, 90, 0.45);
+}
+
+.header-inner {
+  width: 100%;
+  padding: 0.95rem clamp(1.5rem, 5vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--ctp-text);
+  letter-spacing: -0.025em;
+}
+
+.brand-mark span {
+  color: var(--ctp-mauve);
+}
+
+.header-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.65rem;
+}
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--ctp-subtext0);
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--ctp-text);
+}
+
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  color: var(--ctp-crust);
+  background: var(--ctp-mauve);
+  transition: transform 0.2s var(--ease-out), background 0.2s ease;
+}
+
+.resume-btn:hover {
+  background: var(--ctp-lavender);
+  transform: translateY(-1px);
+}
+
+.mobile-menu-btn {
+  display: none;
+  color: var(--ctp-text);
+  padding: 0.35rem;
+}
+
+@media (max-width: 860px) {
+  .header-inner {
+    padding: 0.85rem 1.25rem;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .header-nav {
+    position: fixed;
+    top: 57px;
+    left: 0;
+    right: 0;
+    background: var(--ctp-mantle);
+    border-bottom: 1px solid var(--ctp-surface1);
+    flex-direction: column;
+    padding: 1.25rem;
+    gap: 1rem;
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
+  }
+
+  .header-nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

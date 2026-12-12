@@ -1,0 +1,93 @@
+.contact-section {
+  padding-bottom: 5.5rem;
+}
+
+.contact-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-lead {
+  font-size: 1.05rem;
+  color: var(--ctp-subtext1);
+  max-width: 54ch;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.contact-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ctp-crust);
+  background: var(--ctp-blue);
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  transition: transform 0.2s var(--ease-out), background 0.2s ease;
+}
+
+.contact-email-link:hover {
+  background: var(--ctp-sapphire);
+  transform: translateY(-2px);
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  background: var(--ctp-mantle);
+  border: 1px solid var(--ctp-surface1);
+  color: var(--ctp-subtext1);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.copy-email-btn:hover {
+  border-color: var(--ctp-mauve);
+  color: var(--ctp-text);
+}
+
+.contact-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ctp-subtext0);
+}
+
+.contact-meta-item,
+.contact-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.contact-social-link:hover {
+  color: var(--ctp-mauve);
+}
+
+.site-footer {
+  margin-top: 4.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ctp-surface0);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ctp-overlay1);
+}
