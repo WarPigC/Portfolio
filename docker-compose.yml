@@ -1,8 +1,6 @@
 services:
   portfolio:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/warpigc/portfolio:latest
     container_name: portfolio
     platform: linux/arm64
 

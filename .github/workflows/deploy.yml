@@ -42,3 +42,15 @@ jobs:
           tags: ghcr.io/${{ steps.repo.outputs.name }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build-and-push
+    runs-on: self-hosted
+    steps:
+      - name: Pull and restart portfolio
+        run: |
+          # Replace with the folder containing docker-compose.yml on your Pi
+          cd "$HOME/Projects/Portfolio"
+          docker compose pull
+          docker compose up -d
+          docker image prune -f
