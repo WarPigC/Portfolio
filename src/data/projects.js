@@ -1,9 +1,42 @@
 // placeholder data — replace entries below with your real projects; the UI needs zero changes.
+// Real screenshots live in /public/projects/<slug>/.
 // Short 7-character hex IDs are derived deterministically from `slug` in ProjectList.jsx.
 // Fields:
 //   slug, title, summary, outcome, metric, domain ("web" | "systems" | "iot"),
 //   status ("live" | "shipped" | "in-progress"), featured (boolean),
-//   year, date ("YYYY-MM"), stack (string[]), links { caseStudy?, live?, code? }, repo?
+//   year, date ("YYYY-MM"), stack (string[]),
+//   images? ([{ src, alt, caption? }]),
+//   links { caseStudy?, live?, code? }, repo?
+
+function makePlaceholderSvg(title, slideLabel, c1, c2) {
+  const esc = (s) =>
+    String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c1}" stop-opacity="0.32"/>
+        <stop offset="55%" stop-color="#181825"/>
+        <stop offset="100%" stop-color="${c2}" stop-opacity="0.28"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="450" fill="#11111b"/>
+    <rect width="800" height="450" fill="url(#bg)"/>
+    <rect x="36" y="36" width="728" height="378" rx="14" fill="none" stroke="#45475a" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <text x="400" y="205" text-anchor="middle" font-family="monospace" font-size="22" letter-spacing="4" fill="#a6adc8">PLACEHOLDER</text>
+    <text x="400" y="242" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="600" fill="#cdd6f4">${esc(title)}</text>
+    <text x="400" y="274" text-anchor="middle" font-family="monospace" font-size="14" fill="#9399b2">${esc(slideLabel)}</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+function makePlaceholders(title, labels, c1, c2) {
+  return labels.map((label, idx) => ({
+    src: makePlaceholderSvg(title, label, c1, c2),
+    alt: `${title} placeholder screenshot ${idx + 1}: ${label}`,
+    caption: `${label} (placeholder)`,
+  }));
+}
+
 export const PROJECTS = [
   // Featured (shown under "main", expanded by default)
   {
@@ -20,6 +53,23 @@ export const PROJECTS = [
     year: 2026,
     date: '2026-04',
     stack: ['React 19', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Docker'],
+    images: [
+      {
+        src: '/projects/food-testing-lab-lims/dashboard.png',
+        alt: 'Acropolis Food Testing Lab LIMS Admin Officer Dashboard showing ongoing jobs, completed jobs, active analysts, and recent activity',
+        caption: 'Admin Officer Dashboard',
+      },
+      {
+        src: '/projects/food-testing-lab-lims/job-distributor.png',
+        alt: 'Job Distributor table with search, sorting, filters, grouped sample jobs, and report actions',
+        caption: 'Job Distributor',
+      },
+      {
+        src: '/projects/food-testing-lab-lims/job-timeline.png',
+        alt: 'Expanded job lifecycle timeline showing allocation, analyst dispatch, test execution, and department head review',
+        caption: 'Job Lifecycle Timeline',
+      },
+    ],
     links: {
       caseStudy: '/lims',
       live: 'https://example.com/lims',
@@ -40,6 +90,12 @@ export const PROJECTS = [
     year: 2026,
     date: '2026-03',
     stack: ['React 19', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Tailwind CSS'],
+    images: makePlaceholders(
+      'IKIGAI 2026 Hackathon Platform',
+      ['Live Judging Board', 'QR Check-in Scanner', 'Countdown & Admin View', 'Score Export Summary'],
+      '#89b4fa',
+      '#cba6f7'
+    ),
     links: {
       caseStudy: '/ikigai',
       code: 'https://github.com/WarPigC/ikigai-placeholder',
@@ -59,6 +115,12 @@ export const PROJECTS = [
     year: 2026,
     date: '2026-02',
     stack: ['React 19', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Cloudinary'],
+    images: makePlaceholders(
+      'RAMSITA 2026 Conference Platform',
+      ['Track Overview', 'Evaluator Scoring Sheet', 'Consolidated Results'],
+      '#74c7ec',
+      '#f38ba8'
+    ),
     links: {
       caseStudy: '/ramsita',
       code: 'https://github.com/WarPigC/ramsita-placeholder',
@@ -80,6 +142,12 @@ export const PROJECTS = [
     year: 2026,
     date: '2026-01',
     stack: ['C++20', 'Linux', 'epoll', 'CMake'],
+    images: makePlaceholders(
+      'Epoll HTTP/1.1 Server',
+      ['Event Loop Architecture', 'Benchmark Output', 'Memory Profile'],
+      '#cba6f7',
+      '#89b4fa'
+    ),
     links: {
       code: 'https://github.com/WarPigC/epoll-http-placeholder',
     },
@@ -98,6 +166,12 @@ export const PROJECTS = [
     year: 2025,
     date: '2025-12',
     stack: ['React', 'TypeScript', 'Fastify', 'PostgreSQL'],
+    images: makePlaceholders(
+      'DeskFlow Support Triage',
+      ['Queue Dashboard', 'SLA Escalation View', 'Audit Log Panel'],
+      '#89dceb',
+      '#89b4fa'
+    ),
     links: {
       live: 'https://example.com/deskflow',
       code: 'https://github.com/WarPigC/deskflow-placeholder',
@@ -117,6 +191,12 @@ export const PROJECTS = [
     year: 2025,
     date: '2025-10',
     stack: ['C++', 'POSIX I/O', 'GoogleTest'],
+    images: makePlaceholders(
+      'Mini WAL Key-Value Store',
+      ['WAL Segment Layout', 'Compaction Trace', 'Recovery Test Run'],
+      '#cba6f7',
+      '#f9e2af'
+    ),
     links: {
       code: 'https://github.com/WarPigC/wal-kv-placeholder',
     },
@@ -135,6 +215,12 @@ export const PROJECTS = [
     year: 2025,
     date: '2025-09',
     stack: ['Node.js', 'Fastify', 'TypeScript', 'Docker'],
+    images: makePlaceholders(
+      'DocuGen Template Engine',
+      ['Template Pipeline', 'Payload Schema View', 'Generated PDF Preview'],
+      '#a6e3a1',
+      '#89b4fa'
+    ),
     links: {
       code: 'https://github.com/WarPigC/docugen-placeholder',
     },
@@ -153,6 +239,12 @@ export const PROJECTS = [
     year: 2025,
     date: '2025-08',
     stack: ['ESP32', 'C++', 'MQTT', 'Raspberry Pi'],
+    images: makePlaceholders(
+      'Campus Air & Temp Sensor Node',
+      ['Hardware Wiring', 'MQTT Topic Stream', 'Battery Telemetry'],
+      '#94e2d5',
+      '#fab387'
+    ),
     links: {
       code: 'https://github.com/WarPigC/env-node-placeholder',
     },
@@ -171,6 +263,12 @@ export const PROJECTS = [
     year: 2025,
     date: '2025-07',
     stack: ['React', 'Vite', 'Tailwind CSS'],
+    images: makePlaceholders(
+      'Credential Ledger App',
+      ['Ledger Index View', 'Issuer Filter', 'Mobile Layout'],
+      '#89b4fa',
+      '#94e2d5'
+    ),
     links: {
       live: 'https://example.com/creds',
       code: 'https://github.com/WarPigC/cert-vault-placeholder',
@@ -190,6 +288,12 @@ export const PROJECTS = [
     year: 2025,
     date: '2025-06',
     stack: ['C++', 'Linux', 'Bash'],
+    images: makePlaceholders(
+      'StreamTail Log Filter CLI',
+      ['Live Tail Stream', 'Spike Window Summary', 'JSON Pretty Print'],
+      '#b4befe',
+      '#a6e3a1'
+    ),
     links: {
       code: 'https://github.com/WarPigC/streamtail-placeholder',
     },
@@ -210,6 +314,12 @@ export const PROJECTS = [
     year: 2026,
     date: '2026-04',
     stack: ['ESP32', 'C++', 'Firebase RTDB', 'React', 'Node.js'],
+    images: makePlaceholders(
+      'HydroWatch Water Monitor',
+      ['Tank Sensor Rig', 'Live Telemetry Plot', 'Alert Threshold Config'],
+      '#94e2d5',
+      '#89b4fa'
+    ),
     repo: 'https://github.com/WarPigC/hydrowatch-placeholder',
     links: {
       code: 'https://github.com/WarPigC/hydrowatch-placeholder',
@@ -229,6 +339,12 @@ export const PROJECTS = [
     year: 2026,
     date: '2026-04',
     stack: ['C++', 'CMake', 'Linux'],
+    images: makePlaceholders(
+      'Sim3D Sandbox Engine',
+      ['Broad-Phase Bounds', 'Scene Loop Frame', 'CMake Build Output'],
+      '#cba6f7',
+      '#fab387'
+    ),
     repo: 'https://github.com/WarPigC/sim3d-placeholder',
     links: {
       code: 'https://github.com/WarPigC/sim3d-placeholder',

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ExternalLink, Github } from 'lucide-react';
+import ProjectSlider from './ProjectSlider';
 import './ProjectList.css';
 
 const FILTERS = [
@@ -82,6 +83,14 @@ function RailNode({ domain, status }) {
 }
 
 function ProjectRow({ project, isExpanded, onToggle, isFeatured }) {
+  const [hasEverExpanded, setHasEverExpanded] = useState(isExpanded);
+
+  useEffect(() => {
+    if (isExpanded && !hasEverExpanded) {
+      setHasEverExpanded(true);
+    }
+  }, [isExpanded, hasEverExpanded]);
+
   const shortId = deriveShortId(project.slug);
   const domainInfo = DOMAIN_META[project.domain] || {
     label: String(project.domain || 'OTHER').toUpperCase(),
@@ -97,6 +106,8 @@ function ProjectRow({ project, isExpanded, onToggle, isFeatured }) {
   const liveUrl = project.links?.live;
   const codeUrl = project.links?.code || project.repo;
   const isInternalCaseStudy = caseStudyUrl && caseStudyUrl.startsWith('/');
+  const hasMetric = Boolean(String(project.metric || '').trim());
+  const hasImages = Array.isArray(project.images) && project.images.length > 0;
 
   return (
     <li
@@ -110,7 +121,7 @@ function ProjectRow({ project, isExpanded, onToggle, isFeatured }) {
       <div className="pl-row-body">
         <button
           type="button"
-          className="pl-row-trigger"
+          className={`pl-row-trigger ${hasMetric ? 'has-metric' : ''}`}
           aria-expanded={isExpanded}
           aria-controls={panelId}
           onClick={() => onToggle(project.slug)}
@@ -123,15 +134,15 @@ function ProjectRow({ project, isExpanded, onToggle, isFeatured }) {
             <span className="pl-summary">{project.summary}</span>
           </span>
 
+          {hasMetric && (
+            <span className="pl-metric-line">↳ {project.metric}</span>
+          )}
+
           <span className="pl-col-meta">
             <span className="pl-domain-tag">{domainInfo.label}</span>
             <span className={`pl-status-chip ${statusInfo.className}`}>
               {statusInfo.label}
             </span>
-          </span>
-
-          <span className="pl-col-metric">
-            {project.metric ? project.metric : ''}
           </span>
 
           <span className="pl-col-chevron" aria-hidden="true">
@@ -145,70 +156,84 @@ function ProjectRow({ project, isExpanded, onToggle, isFeatured }) {
           aria-hidden={!isExpanded}
         >
           <div className="pl-expand-inner">
-            <div className="pl-expanded-content">
-              {project.outcome && <p className="pl-outcome">{project.outcome}</p>}
+            <div className={`pl-expanded-content ${hasImages ? 'has-slider' : ''}`}>
+              <div className="pl-expanded-text">
+                {project.outcome && <p className="pl-outcome">{project.outcome}</p>}
 
-              {project.stack?.length > 0 && (
-                <ul className="pl-stack-list" aria-label="Tech stack">
-                  {project.stack.map((tech) => (
-                    <li key={tech} className="pl-stack-tag">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              )}
+                {project.stack?.length > 0 && (
+                  <ul className="pl-stack-list" aria-label="Tech stack">
+                    {project.stack.map((tech) => (
+                      <li key={tech} className="pl-stack-tag">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
-              {(caseStudyUrl || liveUrl || codeUrl) && (
-                <div className="pl-links">
-                  {caseStudyUrl &&
-                    (isInternalCaseStudy ? (
-                      <Link
-                        to={caseStudyUrl}
-                        className="pl-case-link"
-                        tabIndex={isExpanded ? 0 : -1}
-                      >
-                        <span>Case study</span>
-                        <ArrowRight size={15} aria-hidden="true" />
-                      </Link>
-                    ) : (
+                {(caseStudyUrl || liveUrl || codeUrl) && (
+                  <div className="pl-links">
+                    {caseStudyUrl &&
+                      (isInternalCaseStudy ? (
+                        <Link
+                          to={caseStudyUrl}
+                          className="pl-case-link"
+                          tabIndex={isExpanded ? 0 : -1}
+                        >
+                          <span>Case study</span>
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </Link>
+                      ) : (
+                        <a
+                          href={caseStudyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pl-case-link"
+                          tabIndex={isExpanded ? 0 : -1}
+                        >
+                          <span>Case study</span>
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </a>
+                      ))}
+
+                    {liveUrl && (
                       <a
-                        href={caseStudyUrl}
+                        href={liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="pl-case-link"
+                        className="pl-icon-link"
+                        aria-label={`Live demo for ${project.title} (opens in a new tab)`}
+                        title="Live"
                         tabIndex={isExpanded ? 0 : -1}
                       >
-                        <span>Case study</span>
-                        <ArrowRight size={15} aria-hidden="true" />
+                        <ExternalLink size={16} aria-hidden="true" />
                       </a>
-                    ))}
+                    )}
 
-                  {liveUrl && (
-                    <a
-                      href={liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pl-icon-link"
-                      aria-label={`Live demo for ${project.title} (opens in a new tab)`}
-                      title="Live"
-                      tabIndex={isExpanded ? 0 : -1}
-                    >
-                      <ExternalLink size={16} aria-hidden="true" />
-                    </a>
-                  )}
+                    {codeUrl && (
+                      <a
+                        href={codeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pl-icon-link"
+                        aria-label={`Source code for ${project.title} (opens in a new tab)`}
+                        title="Code"
+                        tabIndex={isExpanded ? 0 : -1}
+                      >
+                        <Github size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
 
-                  {codeUrl && (
-                    <a
-                      href={codeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pl-icon-link"
-                      aria-label={`Source code for ${project.title} (opens in a new tab)`}
-                      title="Code"
-                      tabIndex={isExpanded ? 0 : -1}
-                    >
-                      <Github size={16} aria-hidden="true" />
-                    </a>
+              {hasImages && (
+                <div className="pl-expanded-media">
+                  {hasEverExpanded && (
+                    <ProjectSlider
+                      projectTitle={project.title}
+                      images={project.images}
+                      isExpanded={isExpanded}
+                    />
                   )}
                 </div>
               )}
@@ -220,7 +245,12 @@ function ProjectRow({ project, isExpanded, onToggle, isFeatured }) {
   );
 }
 
-export default function ProjectList({ id = 'projects', indexLabel = '01', title = 'Projects', projects = [] }) {
+export default function ProjectList({
+  id = 'projects',
+  indexLabel = '01',
+  title = 'Projects',
+  projects = [],
+}) {
   const [activeFilter, setActiveFilter] = useState(getInitialFilter);
   const [showAllFinished, setShowAllFinished] = useState(false);
 
@@ -229,7 +259,6 @@ export default function ProjectList({ id = 'projects', indexLabel = '01', title 
     const out = [];
     for (const p of projects) {
       if (p.status === 'in-progress' && !String(p.repo || '').trim()) {
-        // Warn once per missing repo during render calculation in effect below
         continue;
       }
       out.push(p);
