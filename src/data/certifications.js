@@ -1,4 +1,4 @@
-// Certifications with wide scattered coordinates (x%, y%, rotate deg), icon hint, and verification URLs
+// Certifications grouped by category (titles, issuers, dates, and URLs preserved verbatim)
 export const CERTIFICATIONS = [
   {
     id: 'aws-cloud',
@@ -9,7 +9,7 @@ export const CERTIFICATIONS = [
     si: 'aws',
     accent: '#fab387',
     featured: true,
-    pos: { x: 2, y: 3, r: -4 },
+    category: 'Cloud',
   },
   {
     id: 'gcp-eng',
@@ -20,7 +20,7 @@ export const CERTIFICATIONS = [
     si: 'gcp',
     accent: '#89b4fa',
     featured: true,
-    pos: { x: 60, y: 2, r: 3 },
+    category: 'Cloud',
   },
   {
     id: 'ibm-genai',
@@ -31,7 +31,7 @@ export const CERTIFICATIONS = [
     icon: 'Sparkles',
     accent: '#94e2d5',
     featured: true,
-    pos: { x: 31, y: 16, r: 2 },
+    category: 'AI',
   },
   {
     id: 'cisco-cyber',
@@ -42,7 +42,7 @@ export const CERTIFICATIONS = [
     si: 'cisco',
     accent: '#a6e3a1',
     featured: true,
-    pos: { x: 68, y: 24, r: -3 },
+    category: 'Networking & security',
   },
   {
     id: 'ibm-job',
@@ -53,7 +53,7 @@ export const CERTIFICATIONS = [
     icon: 'Briefcase',
     accent: '#74c7ec',
     featured: true,
-    pos: { x: 4, y: 31, r: 2.5 },
+    category: 'Other',
   },
   {
     id: 'nvidia-dl',
@@ -64,7 +64,7 @@ export const CERTIFICATIONS = [
     si: 'nvidia',
     accent: '#a6e3a1',
     featured: true,
-    pos: { x: 42, y: 38, r: -2 },
+    category: 'AI',
   },
   {
     id: 'nptel-algo',
@@ -75,7 +75,7 @@ export const CERTIFICATIONS = [
     icon: 'GitBranch',
     accent: '#cba6f7',
     featured: false,
-    pos: { x: 68, y: 49, r: 4 },
+    category: 'CS fundamentals',
   },
   {
     id: 'nptel-dsa-java',
@@ -86,7 +86,7 @@ export const CERTIFICATIONS = [
     icon: 'Code2',
     accent: '#f9e2af',
     featured: false,
-    pos: { x: 8, y: 54, r: -3.5 },
+    category: 'CS fundamentals',
   },
   {
     id: 'nptel-dbms',
@@ -97,7 +97,7 @@ export const CERTIFICATIONS = [
     icon: 'Database',
     accent: '#89dceb',
     featured: false,
-    pos: { x: 40, y: 63, r: 1.5 },
+    category: 'CS fundamentals',
   },
   {
     id: 'nptel-cpp',
@@ -108,7 +108,7 @@ export const CERTIFICATIONS = [
     icon: 'Terminal',
     accent: '#f38ba8',
     featured: false,
-    pos: { x: 2, y: 74, r: 3 },
+    category: 'CS fundamentals',
   },
   {
     id: 'nptel-java',
@@ -119,7 +119,7 @@ export const CERTIFICATIONS = [
     icon: 'Coffee',
     accent: '#fab387',
     featured: false,
-    pos: { x: 64, y: 75, r: -2.5 },
+    category: 'CS fundamentals',
   },
   {
     id: 'nptel-python',
@@ -130,7 +130,7 @@ export const CERTIFICATIONS = [
     icon: 'FileCode2',
     accent: '#f9e2af',
     featured: false,
-    pos: { x: 27, y: 86, r: -1.5 },
+    category: 'CS fundamentals',
   },
   {
     id: 'cisco-pt',
@@ -141,6 +141,6 @@ export const CERTIFICATIONS = [
     si: 'cisco',
     accent: '#94e2d5',
     featured: false,
-    pos: { x: 62, y: 90, r: 3 },
+    category: 'Networking & security',
   },
 ];

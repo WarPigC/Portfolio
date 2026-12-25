@@ -1,4 +1,4 @@
-// Tightly grouped skills with tree-shaken Simple Icons slugs (or Lucide fallback)
+// Canonical skill definitions with tree-shaken Simple Icons slugs (or Lucide fallback)
 export const SKILLS = [
   { name: 'C++', si: 'cplusplus', color: '#89b4fa' },
   { name: 'Python', si: 'python', color: '#f9e2af' },
@@ -29,4 +29,88 @@ export const SKILLS = [
   { name: 'Playwright', lucide: 'TestTube2', color: '#a6e3a1' },
   { name: 'Raspberry Pi', si: 'raspberrypi', color: '#f38ba8' },
   { name: 'ESP32', si: 'espressif', color: '#f38ba8' },
+];
+
+const SKILL_BY_NAME = Object.fromEntries(SKILLS.map((s) => [s.name, s]));
+
+const resolveItem = (label, sourceName = label) => {
+  const base = SKILL_BY_NAME[sourceName] || { color: '#cdd6f4' };
+  return {
+    label,
+    si: base.si,
+    lucide: base.lucide,
+    color: base.color,
+  };
+};
+
+// Two-lane architectural stack map
+export const SKILL_LANES = [
+  {
+    id: 'web',
+    label: 'Web',
+    subtitle: 'request path',
+    stages: [
+      {
+        id: 'web-browser',
+        label: 'Browser',
+        items: ['React', 'Vite', 'Tailwind CSS', 'TypeScript', 'JavaScript'].map((n) =>
+          resolveItem(n)
+        ),
+      },
+      {
+        id: 'web-api',
+        label: 'API',
+        items: ['Node.js', 'Express', 'Fastify', 'Socket.IO', 'JWT Auth', 'REST APIs'].map((n) =>
+          resolveItem(n)
+        ),
+      },
+      {
+        id: 'web-data',
+        label: 'Data',
+        items: ['MongoDB', 'PostgreSQL', 'MySQL', 'Firebase', 'SQL'].map((n) => resolveItem(n)),
+      },
+      {
+        id: 'web-infra',
+        label: 'Infra & Quality',
+        items: [
+          'Docker',
+          'Nginx',
+          'GitHub Actions',
+          'Linux',
+          'Git',
+          'Jest',
+          'Playwright',
+        ].map((n) => resolveItem(n)),
+      },
+    ],
+  },
+  {
+    id: 'systems',
+    label: 'Systems & hardware',
+    subtitle: 'edge telemetry & core',
+    stages: [
+      {
+        id: 'sys-device',
+        label: 'Device',
+        items: [resolveItem('ESP32')],
+      },
+      {
+        id: 'sys-firmware',
+        label: 'Firmware',
+        items: [resolveItem('C++ firmware', 'C++')],
+      },
+      {
+        id: 'sys-cloud',
+        label: 'Telemetry Store',
+        items: [resolveItem('Firebase RTDB', 'Firebase')],
+      },
+    ],
+    companion: {
+      id: 'sys-companion',
+      label: 'Also in systems',
+      items: ['Raspberry Pi', 'Bash', 'Linux', 'C++', 'Python', 'Java'].map((n) =>
+        resolveItem(n)
+      ),
+    },
+  },
 ];

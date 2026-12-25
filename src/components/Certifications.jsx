@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Briefcase,
   Code2,
@@ -15,6 +15,16 @@ import { CERTIFICATIONS } from '../data/certifications';
 import { TECH_ICONS } from '../data/techIcons';
 import './Certifications.css';
 
+const CATEGORY_ORDER = [
+  'Cloud',
+  'AI',
+  'CS fundamentals',
+  'Networking & security',
+  'Other',
+];
+
+const MAX_VISIBLE = 3;
+
 const ICON_MAP = {
   Sparkles,
   Briefcase,
@@ -26,6 +36,41 @@ const ICON_MAP = {
   FileCode2,
 };
 
+const MONTHS = {
+  jan: 0,
+  feb: 1,
+  mar: 2,
+  apr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  aug: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dec: 11,
+};
+
+function parseCertDate(dateStr) {
+  const s = String(dateStr || '').trim();
+  const fullMatch = s.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (fullMatch) {
+    const m = MONTHS[fullMatch[1].slice(0, 3).toLowerCase()] ?? 0;
+    return Date.UTC(Number(fullMatch[3]), m, Number(fullMatch[2]));
+  }
+  const monthYearMatch = s.match(/^([A-Za-z]+)\s+(\d{4})$/);
+  if (monthYearMatch) {
+    const m = MONTHS[monthYearMatch[1].slice(0, 3).toLowerCase()] ?? 0;
+    return Date.UTC(Number(monthYearMatch[2]), m, 1);
+  }
+  const yearMatch = s.match(/^(\d{4})$/);
+  if (yearMatch) {
+    return Date.UTC(Number(yearMatch[1]), 0, 1);
+  }
+  const parsed = Date.parse(s);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
 function CertBadgeIcon({ cert }) {
   if (cert.si && TECH_ICONS[cert.si]) {
     return (
@@ -35,106 +80,107 @@ function CertBadgeIcon({ cert }) {
     );
   }
   const Icon = ICON_MAP[cert.icon] || ShieldCheck;
-  return <Icon size={16} />;
+  return <Icon size={16} aria-hidden="true" />;
 }
 
 export default function Certifications() {
-  const [revealed, setRevealed] = useState(false);
-  const [isBlinking, setIsBlinking] = useState(false);
-  const [hoveringField, setHoveringField] = useState(false);
-  const fieldRef = useRef(null);
+  const [expanded, setExpanded] = useState({});
 
-  // Slow blink once every 60 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsBlinking(true);
-      setTimeout(() => setIsBlinking(false), 650);
-    }, 60000);
-    return () => clearInterval(interval);
+  const groups = useMemo(() => {
+    const map = new Map();
+
+    CERTIFICATIONS.forEach((cert) => {
+      const cat = CATEGORY_ORDER.includes(cert.category) ? cert.category : 'Other';
+      if (!map.has(cat)) map.set(cat, []);
+      map.get(cat).push(cert);
+    });
+
+    return CATEGORY_ORDER.filter((cat) => map.has(cat)).map((cat) => ({
+      category: cat,
+      items: map.get(cat).sort((a, b) => parseCertDate(b.date) - parseCertDate(a.date)),
+    }));
   }, []);
 
-  const handleMouseMove = (e) => {
-    const el = fieldRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  const toggleCategory = (category) => {
+    setExpanded((prev) => ({ ...prev, [category]: !prev[category] }));
   };
 
   return (
-    <section id="certifications" className="section reveal">
+    <section
+      id="certifications"
+      className="section certs-section"
+      aria-labelledby="certifications-heading"
+    >
       <div className="section-header">
         <div className="section-title-row">
-          <h2 className="section-title">
+          <h2 id="certifications-heading" className="section-title">
             <span className="section-index">03</span>
             Certifications
           </h2>
-
-          <button
-            type="button"
-            className={`eye-toggle-btn ${revealed ? 'is-revealed' : ''} ${
-              isBlinking ? 'is-blinking' : ''
-            }`}
-            onClick={() => setRevealed((v) => !v)}
-            aria-label="Reveal or hide certifications"
-          >
-            <svg
-              className="eye-svg"
-              viewBox="0 0 28 20"
-              width="24"
-              height="17"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M2 10C5.2 4.8 9.4 2.5 14 2.5C18.6 2.5 22.8 4.8 26 10C22.8 15.2 18.6 17.5 14 17.5C9.4 17.5 5.2 15.2 2 10Z" />
-              <circle cx="14" cy="10" r="3.2" />
-            </svg>
-            <span className="eye-tooltip">Reveal/Hide</span>
-          </button>
         </div>
         <div className="sep-fade-right" />
       </div>
 
-      <div
-        ref={fieldRef}
-        className={`cert-field ${revealed ? 'is-revealed' : ''} ${
-          hoveringField ? 'is-hovering' : ''
-        }`}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={() => setHoveringField(true)}
-        onMouseLeave={() => setHoveringField(false)}
-      >
-        <div className="cert-scatter-layer">
-          {CERTIFICATIONS.map((cert) => (
-            <a
-              key={cert.id}
-              href={cert.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`cert-node ${cert.featured ? 'is-featured' : 'is-archive'}`}
-              style={{
-                '--x': `${cert.pos.x}%`,
-                '--y': `${cert.pos.y}%`,
-                '--rot': `${cert.pos.r}deg`,
-                '--cert-accent': cert.accent,
-              }}
-            >
-              <span className="cert-icon-box">
-                <CertBadgeIcon cert={cert} />
-              </span>
-              <div className="cert-info">
-                <span className="cert-title">{cert.title}</span>
-                <span className="cert-meta">
-                  {cert.issuer} · {cert.date}
+      <div className="certs-rows">
+        {groups.map(({ category, items }) => {
+          const isExpanded = Boolean(expanded[category]);
+          const hasOverflow = items.length > MAX_VISIBLE;
+          const visibleItems = isExpanded ? items : items.slice(0, MAX_VISIBLE);
+          const hiddenCount = items.length - MAX_VISIBLE;
+          const listId = `cert-group-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+          return (
+            <div key={category} className="certs-row">
+              <div className="certs-row-label">
+                <h3 className="certs-theme-name">{category}</h3>
+                <span className="certs-theme-count" aria-label={`${items.length} certificates`}>
+                  {items.length}
                 </span>
               </div>
-              <ExternalLink size={13} className="cert-ext" />
-            </a>
-          ))}
-        </div>
+
+              <div className="certs-row-content">
+                <ul id={listId} className="certs-list">
+                  {visibleItems.map((cert) => (
+                    <li key={cert.id} className="certs-item">
+                      <span
+                        className="certs-logo"
+                        style={{ '--cert-accent': cert.accent }}
+                        aria-hidden="true"
+                      >
+                        <CertBadgeIcon cert={cert} />
+                      </span>
+                      <span className="certs-title">{cert.title}</span>
+                      <span className="certs-meta">
+                        {cert.issuer} · {cert.date}
+                      </span>
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="certs-ext-link"
+                        aria-label={`Verify ${cert.title} from ${cert.issuer} (opens in a new tab)`}
+                      >
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                {hasOverflow && (
+                  <button
+                    type="button"
+                    className="certs-more-btn"
+                    aria-expanded={isExpanded}
+                    aria-controls={listId}
+                    onClick={() => toggleCategory(category)}
+                  >
+                    {isExpanded ? 'Show less' : `+${hiddenCount} more`}
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
